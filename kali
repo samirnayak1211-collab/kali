@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Plus Portal Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        /* Center alignment for Login Screen only */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 { color: #333; margin-bottom: 10px; text-align: center; }
+        p { color: #666; font-size: 14px; margin-bottom: 20px; text-align: center; }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+
+        .login-btn { width: 100%; padding: 12px; background-color: #0056b3; border: none; color: white; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        .login-btn:hover { background-color: #004085; }
+
+        /* 2️⃣ DASHBOARD SCREEN STYLES (Initially Hidden) */
+        #dashboardScreen {
+            display: none;
+        }
+
+        .header {
+            background-color: #0056b3;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .main-content {
+            padding: 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-text {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Services Grid Layout */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid #0056b3;
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #0056b3;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .service-card p {
+            color: #666;
+            text-align: left;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .apply-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-page" id="loginScreen">
+        <div class="login-container">
+            <h2>Service Plus Login</h2>
+            <p>Portal me pravesh karne ke liye sign in karein.</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username / Email</label>
+                    <input type="text" id="username" value="6370747500" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" value="12345" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboardScreen">
+        <div class="header">
+            <h2>Service Plus Portal Dashboard</h2>
+            <button class="logout-btn" id="logoutBtn">Log Out</button>
+        </div>
+
+        <div class="main-content">
+            <h1 class="welcome-text">Swagat hai, Admin! Niche di gayi services ka upyog karein:</h1>
+            
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <h3>Caste Certificate</h3>
+                    <p>Jati praman patra (OBC/SC/ST) ke liye online aavedan karein.</p>
+                    <button class="apply-btn" onclick="alert('Caste Certificate Form Opening...')">Apply Now</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>Income Certificate</h3>
+                    <p>Aay praman patra banwane ke liye yahan se apply karein.</p>
+                    <button class="apply-btn" onclick="alert('Income Certificate Form Opening...')">Apply Now</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>Residence Certificate</h3>
+                    <p>Mool niwas / Domicile certificate ke liye official verification.</p>
+                    <button class="apply-btn" onclick="alert('Residence Certificate Form Opening...')">Apply Now</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>Ration Card Service</h3>
+                    <p>Naya Ration card banana ya purane card me badlav karna.</p>
+                    <button class="apply-btn" onclick="alert('Ration Card Service Opening...')">Apply Now</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_USER = "admin@portal.gov.in";
+        const CORRECT_PASS = "Admin@12345";
+
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Handle Login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+
+            if (usernameInput === CORRECT_USER && passwordInput === CORRECT_PASS) {
+                loginScreen.style.display = 'none';
+                dashboardScreen.style.display = 'block';
+            } else {
+                alert("Galat Username ya Password!");
+            }
+        });
+
+        // Handle Logout
+        logoutBtn.addEventListener('click', function() {
+            dashboardScreen.style.display = 'none';
+            loginScreen.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
